@@ -75,7 +75,7 @@ jobs:
           rsync -avz ./frontend/ $SSH_USER@$SSH_HOST:/apps/stream-bingo-prod/frontend
           rsync -avz ./backend/ $SSH_USER@$SSH_HOST:/apps/stream-bingo-prod/backend
       - name: Install deps
-        run: ssh $SSH_USER@$SSH_HOST 'yarn install --production=true --cwd /apps/stream-bingo-prod/backend'
+        run: ssh $SSH_USER@$SSH_HOST 'export PATH="$HOME/.local/bin:$PATH"; yarn install --production=true --cwd /apps/stream-bingo-prod/backend'
         env:
           SSH_HOST: ${{ secrets.VPS_IP }}
           SSH_USER: ${{ secrets.VPS_USER }}
@@ -86,8 +86,8 @@ jobs:
           SSH_USER: ${{ secrets.VPS_USER }}
       - name: reload backend
         run: |
-          ssh $SSH_USER@$SSH_HOST 'pm2 reload stream-bingo-backend-prod'
-          ssh $SSH_USER@$SSH_HOST 'pm2 restart stream-bingo-backend-prod'
+          ssh $SSH_USER@$SSH_HOST 'export PATH="$HOME/.local/bin:$PATH"; pm2 reload stream-bingo-backend-prod'
+          ssh $SSH_USER@$SSH_HOST 'export PATH="$HOME/.local/bin:$PATH"; pm2 restart stream-bingo-backend-prod'
         env:
           SSH_HOST: ${{ secrets.VPS_IP }}
           SSH_USER: ${{ secrets.VPS_USER }}
