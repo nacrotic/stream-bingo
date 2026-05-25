@@ -28,6 +28,7 @@ export class RoundsService extends WebsocketService{
     ),
     fromEvent<IRound>(this.socket, 'roundDetail'),
     fromEvent<void>(this.socket, 'noRoundDetail').pipe(map(() => null)),
+    fromEvent<IRound>(this.socket, 'roundCreated'),
   ).pipe(
     shareReplay(1),
   )
